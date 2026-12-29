@@ -35,6 +35,10 @@ function escapeHtml(value) {
 
 async function api(path, options) {
   const res = await fetch(path, options);
+  if (res.status === 401) {
+    location.href = "/login";
+    throw new Error("需要登录");
+  }
   return res.json();
 }
 

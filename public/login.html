@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>登录 · 千瓦不省电选题台</title>
+  <link rel="stylesheet" href="./style.css" />
+  <style>
+    .login-wrap {
+      width: min(420px, calc(100% - 32px));
+      margin: 12vh auto 0;
+      background: #fff;
+      border: 2px solid var(--ink);
+      padding: 24px;
+    }
+    .login-wrap h1 { font-size: 36px; margin-bottom: 8px; }
+    .login-wrap p { color: var(--muted); line-height: 1.6; }
+    .login-wrap form { display: grid; gap: 10px; margin-top: 16px; }
+    .login-wrap input {
+      border: 2px solid var(--line);
+      background: #f4fbfe;
+      padding: 12px 14px;
+    }
+    .login-error { color: var(--red); min-height: 1.4em; margin: 0; }
+  </style>
+</head>
+<body>
+  <div class="bolt" aria-hidden="true"></div>
+  <section class="login-wrap">
+    <p class="who">千千的选题台</p>
+    <h1>仅自己使用</h1>
+    <p>这个网页已经加上口令。输入口令后，才能查看和收集选题。</p>
+    <form id="login-form">
+      <input id="password" type="password" autocomplete="current-password" placeholder="输入访问口令" />
+      <button type="submit">进入选题台</button>
+      <p class="login-error" id="login-error"></p>
+    </form>
+  </section>
+  <script>
+    document.getElementById("login-form").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const password = document.getElementById("password").value;
+      const errorEl = document.getElementById("login-error");
+      errorEl.textContent = "";
+      const res = await fetch("/api/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ password }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.ok) {
+        errorEl.textContent = data.error || "口令不对";
+        return;
+      }
+      location.href = "/";
+    });
+  </script>
+</body>
+</html>
