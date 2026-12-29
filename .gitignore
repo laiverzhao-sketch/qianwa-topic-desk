@@ -1,0 +1,4 @@
+data/credentials.json
+data/cloudflared.exe
+data/tunnel.log
+data/public-url.txt

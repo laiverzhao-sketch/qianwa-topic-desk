@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: qianwa-topic-desk
+    runtime: node
+    plan: free
+    buildCommand: echo "no build step"
+    startCommand: node server.js
+    envVars:
+      - key: TOPIC_HOST
+        value: 0.0.0.0

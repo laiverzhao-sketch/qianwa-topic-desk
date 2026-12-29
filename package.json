@@ -1,0 +1,13 @@
+{
+  "name": "qianwa-topic-desk",
+  "version": "1.0.0",
+  "private": true,
+  "description": "千瓦不省电选题台",
+  "main": "server.js",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node server.js"
+  }
+}

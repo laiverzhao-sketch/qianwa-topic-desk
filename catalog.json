@@ -1,0 +1,832 @@
+{
+  "sources": [
+    {
+      "name": "今日热榜",
+      "kind": "聚合热榜",
+      "url": "https://tophub.today/",
+      "collect": "一次扫微博、百度、知乎、B站、抖音、头条、少数派、果壳、36氪等公开榜",
+      "access": "网页免费",
+      "cadence": "每天",
+      "categories": [
+        "全部分类"
+      ]
+    },
+    {
+      "name": "豚榜",
+      "kind": "聚合热榜",
+      "url": "https://tunbang.com/",
+      "collect": "综合热搜之外，另看科技、消费、生活垂类榜；同题多平台上榜才算公共热点",
+      "access": "网页免费",
+      "cadence": "每天",
+      "categories": [
+        "全部分类"
+      ]
+    },
+    {
+      "name": "新榜热点指数",
+      "kind": "聚合热榜",
+      "url": "https://nav.newrank.cn/platformTrend",
+      "collect": "小红书、抖音、微博、知乎等平台热点对照",
+      "access": "网页免费看榜",
+      "cadence": "每天",
+      "categories": [
+        "全部分类"
+      ]
+    },
+    {
+      "name": "微博热搜",
+      "kind": "平台热榜",
+      "url": "https://s.weibo.com/top/summary",
+      "collect": "社会讨论、生活争议、突然冒出来的说法；只收能改写成知识问题的条目",
+      "access": "网页可看",
+      "cadence": "每天",
+      "categories": [
+        "社会热点补课",
+        "饮食与食品安全",
+        "健康与身体常识",
+        "消费与价格"
+      ]
+    },
+    {
+      "name": "百度热搜",
+      "kind": "平台热榜",
+      "url": "https://top.baidu.com/board",
+      "collect": "大众正在搜的生活、健康、消费问题",
+      "access": "网页免费",
+      "cadence": "每天",
+      "categories": [
+        "社会热点补课",
+        "健康与身体常识",
+        "饮食与食品安全",
+        "天气节气与出行"
+      ]
+    },
+    {
+      "name": "抖音热点榜",
+      "kind": "平台热榜",
+      "url": "https://www.douyin.com/hot",
+      "collect": "短视频侧正在传播的生活话题和节气话题",
+      "access": "网页可看",
+      "cadence": "每天",
+      "categories": [
+        "饮食与食品安全",
+        "天气节气与出行",
+        "社会热点补课"
+      ]
+    },
+    {
+      "name": "知乎热榜",
+      "kind": "平台热榜",
+      "url": "https://www.zhihu.com/billboard",
+      "collect": "已经形成问题句的热点，最接近知识类选题原句",
+      "access": "网页可看",
+      "cadence": "每天",
+      "categories": [
+        "全部分类"
+      ]
+    },
+    {
+      "name": "B站热门 / 每周必看 / 排行",
+      "kind": "平台热榜",
+      "url": "https://www.bilibili.com/v/popular/all",
+      "collect": "知识区、科技区、生活区正在被看的标题和切入角度",
+      "access": "网页免费",
+      "cadence": "每天看热门，每周看每周必看",
+      "categories": [
+        "全部分类"
+      ]
+    },
+    {
+      "name": "今日头条热榜",
+      "kind": "平台热榜",
+      "url": "https://www.toutiao.com/",
+      "collect": "资讯侧热点，用来判断一件事有没有出圈",
+      "access": "网页和 App",
+      "cadence": "每天",
+      "categories": [
+        "社会热点补课",
+        "消费与价格"
+      ]
+    },
+    {
+      "name": "小红书探索页与搜索",
+      "kind": "平台热榜",
+      "url": "https://www.xiaohongshu.com/explore",
+      "collect": "生活、家居、美食、数码的真实问法和高收藏笔记标题",
+      "access": "浏览可免登录，互动需登录",
+      "cadence": "每天",
+      "categories": [
+        "家居装修与居住",
+        "饮食与食品安全",
+        "3C数码",
+        "摄影与影像",
+        "个护与日用"
+      ]
+    },
+    {
+      "name": "百度指数",
+      "kind": "搜索需求",
+      "url": "https://index.baidu.com/v2/index.html",
+      "collect": "关键词趋势、需求图谱、相关词；确认有没有人长期在搜",
+      "access": "基础查询免费，登录后可看更长周期",
+      "cadence": "候选题入库前必查",
+      "categories": [
+        "全部分类"
+      ]
+    },
+    {
+      "name": "微信指数",
+      "kind": "搜索需求",
+      "url": "微信 App 搜索「微信指数」",
+      "collect": "微信生态内 7/30/90 天热度，适合验证生活类词",
+      "access": "免费，仅 App",
+      "cadence": "候选题入库前",
+      "categories": [
+        "饮食与食品安全",
+        "家居装修与居住",
+        "健康与身体常识",
+        "消费与价格"
+      ]
+    },
+    {
+      "name": "抖音指数",
+      "kind": "搜索需求",
+      "url": "https://trendinsight.oceanengine.com/",
+      "collect": "抖音搜索指数和关联词。2026 年起由巨量算数升级，只剩抖音口径",
+      "access": "抖音账号登录后免费",
+      "cadence": "候选题入库前",
+      "categories": [
+        "全部分类"
+      ]
+    },
+    {
+      "name": "Google Trends",
+      "kind": "搜索需求",
+      "url": "https://trends.google.com/",
+      "collect": "海外和中英对照的搜索趋势，适合科技、AI、摄影器材",
+      "access": "免费",
+      "cadence": "每周",
+      "categories": [
+        "AI与数字工具",
+        "3C数码",
+        "摄影与影像",
+        "科学与自然"
+      ]
+    },
+    {
+      "name": "各平台搜索下拉和「大家还在搜」",
+      "kind": "搜索需求",
+      "url": "百度、知乎、B站、抖音、小红书、微信搜一搜",
+      "collect": "用户原话。大词后面加「怎么」「为什么」「是不是」",
+      "access": "免费",
+      "cadence": "每个候选大词都做一次",
+      "categories": [
+        "全部分类"
+      ]
+    },
+    {
+      "name": "抖音热点宝",
+      "kind": "创作灵感",
+      "url": "https://douhot.douyin.com/",
+      "collect": "实时热点、上升热点、官方活动日历",
+      "access": "官方免费，需抖音账号",
+      "cadence": "每天",
+      "categories": [
+        "全部分类"
+      ]
+    },
+    {
+      "name": "小红书笔记灵感",
+      "kind": "创作灵感",
+      "url": "https://creator.xiaohongshu.com/new/inspiration",
+      "collect": "热门活动、本周热点、经典话题，可按美食、知识、兴趣爱好筛选",
+      "access": "创作者账号",
+      "cadence": "每周 2 次",
+      "categories": [
+        "饮食与食品安全",
+        "家居装修与居住",
+        "摄影与影像",
+        "个护与日用",
+        "学习与效率方法"
+      ]
+    },
+    {
+      "name": "B站创作中心灵感",
+      "kind": "创作灵感",
+      "url": "https://member.bilibili.com/",
+      "collect": "站内话题和创作方向，对照知识区正在推什么",
+      "access": "UP 主账号",
+      "cadence": "每周",
+      "categories": [
+        "全部分类"
+      ]
+    },
+    {
+      "name": "知乎搜索与问题页",
+      "kind": "问答社区",
+      "url": "https://www.zhihu.com/",
+      "collect": "高关注、回答质量参差的问题；评论里反复出现的追问",
+      "access": "网页可看",
+      "cadence": "每周按分类扫",
+      "categories": [
+        "全部分类"
+      ]
+    },
+    {
+      "name": "百度贴吧热议",
+      "kind": "问答社区",
+      "url": "https://tieba.baidu.com/",
+      "collect": "具体吧里的重复提问，如装修、手机、摄影、显卡",
+      "access": "网页可看",
+      "cadence": "每周",
+      "categories": [
+        "家居装修与居住",
+        "3C数码",
+        "摄影与影像",
+        "游戏与娱乐背后的原理"
+      ]
+    },
+    {
+      "name": "豆瓣小组",
+      "kind": "问答社区",
+      "url": "https://www.douban.com/group/",
+      "collect": "租房、买买买、健康、城市生活里的真实抱怨和选择困难",
+      "access": "网页可看",
+      "cadence": "每周",
+      "categories": [
+        "家居装修与居住",
+        "消费与价格",
+        "健康与身体常识",
+        "城市与公共生活"
+      ]
+    },
+    {
+      "name": "V2EX",
+      "kind": "问答社区",
+      "url": "https://www.v2ex.com/",
+      "collect": "工具、系统、网络、AI 使用中的具体卡点",
+      "access": "网页免费",
+      "cadence": "每周",
+      "categories": [
+        "AI与数字工具",
+        "软件与效率工具",
+        "互联网与数字生活"
+      ]
+    },
+    {
+      "name": "少数派",
+      "kind": "垂类媒体",
+      "url": "https://sspai.com/",
+      "collect": "效率工具、数码用法、App 变化，适合改成「普通人用不用得上」",
+      "access": "网页免费",
+      "cadence": "每天或隔天",
+      "categories": [
+        "软件与效率工具",
+        "3C数码",
+        "AI与数字工具",
+        "学习与效率方法"
+      ]
+    },
+    {
+      "name": "果壳",
+      "kind": "垂类媒体",
+      "url": "https://www.guokr.com/",
+      "collect": "生活科学、谣言、自然现象，适合结论型知识题",
+      "access": "网页免费",
+      "cadence": "每天或隔天",
+      "categories": [
+        "科学与自然",
+        "饮食与食品安全",
+        "健康与身体常识",
+        "辟谣与信息核实"
+      ]
+    },
+    {
+      "name": "IT之家",
+      "kind": "垂类媒体",
+      "url": "https://www.ithome.com/",
+      "collect": "新品、系统更新、数码争议，先记事件，再改成用户问题",
+      "access": "网页免费",
+      "cadence": "每天",
+      "categories": [
+        "3C数码",
+        "AI与数字工具",
+        "互联网与数字生活"
+      ]
+    },
+    {
+      "name": "36氪 / 虎嗅 / 爱范儿",
+      "kind": "垂类媒体",
+      "url": "https://36kr.com/",
+      "collect": "科技和消费行业变化；只收能落到普通人生活的部分",
+      "access": "网页免费",
+      "cadence": "隔天",
+      "categories": [
+        "AI与数字工具",
+        "消费与价格",
+        "3C数码",
+        "汽车与出行"
+      ]
+    },
+    {
+      "name": "数字尾巴 / Chiphell / 中关村在线",
+      "kind": "垂类媒体",
+      "url": "https://www.dgtle.com/",
+      "collect": "数码玩家讨论、参数争议、真实使用问题",
+      "access": "网页可看",
+      "cadence": "每周",
+      "categories": [
+        "3C数码",
+        "摄影与影像"
+      ]
+    },
+    {
+      "name": "什么值得买热门",
+      "kind": "消费决策",
+      "url": "https://post.smzdm.com/hot_1/",
+      "collect": "正在被比较、被吐槽、被求推荐的商品和品类",
+      "access": "网页免费",
+      "cadence": "每天",
+      "categories": [
+        "消费与价格",
+        "3C数码",
+        "家电与用电",
+        "家居装修与居住",
+        "饮食与食品安全"
+      ]
+    },
+    {
+      "name": "好好住 / 住小帮类社区",
+      "kind": "消费决策",
+      "url": "https://www.haohaozhu.com/",
+      "collect": "装修、收纳、户型、材料选择里的高频问题",
+      "access": "网页或 App",
+      "cadence": "每周",
+      "categories": [
+        "家居装修与居住",
+        "室内环境与空气",
+        "家电与用电"
+      ]
+    },
+    {
+      "name": "汽车之家 / 懂车帝",
+      "kind": "消费决策",
+      "url": "https://www.autohome.com.cn/",
+      "collect": "买车、用车、能耗、智能座舱里普通人会问的问题",
+      "access": "网页免费",
+      "cadence": "每周",
+      "categories": [
+        "汽车与出行",
+        "消费与价格"
+      ]
+    },
+    {
+      "name": "GitHub Trending",
+      "kind": "科技与开源",
+      "url": "https://github.com/trending",
+      "collect": "突然升温的开源工具和 AI 项目；只收普通人能理解或能用上的",
+      "access": "免费",
+      "cadence": "每周 2 次",
+      "categories": [
+        "AI与数字工具",
+        "软件与效率工具",
+        "开源与新工具"
+      ]
+    },
+    {
+      "name": "HelloGitHub",
+      "kind": "科技与开源",
+      "url": "https://hellogithub.com/",
+      "collect": "面向中文读者的开源项目介绍，比原始仓库更好改写成选题",
+      "access": "免费",
+      "cadence": "每周",
+      "categories": [
+        "开源与新工具",
+        "软件与效率工具",
+        "AI与数字工具"
+      ]
+    },
+    {
+      "name": "Hacker News",
+      "kind": "科技与开源",
+      "url": "https://news.ycombinator.com/",
+      "collect": "海外技术讨论的源头，适合提前发现还没被中文平台讲透的题",
+      "access": "免费",
+      "cadence": "每周 2 次",
+      "categories": [
+        "AI与数字工具",
+        "开源与新工具",
+        "互联网与数字生活"
+      ]
+    },
+    {
+      "name": "Product Hunt",
+      "kind": "科技与开源",
+      "url": "https://www.producthunt.com/",
+      "collect": "新上线的 AI 工具和效率产品",
+      "access": "免费",
+      "cadence": "每周",
+      "categories": [
+        "AI与数字工具",
+        "软件与效率工具"
+      ]
+    },
+    {
+      "name": "Hugging Face 热门模型与论文",
+      "kind": "科技与开源",
+      "url": "https://huggingface.co/models",
+      "collect": "新模型、新能力；改写成「它到底能帮普通人做什么」",
+      "access": "免费",
+      "cadence": "每周",
+      "categories": [
+        "AI与数字工具",
+        "科学与自然"
+      ]
+    },
+    {
+      "name": "掘金热榜",
+      "kind": "科技与开源",
+      "url": "https://juejin.cn/",
+      "collect": "开发者正在讨论的工具和方法，筛掉纯代码题",
+      "access": "网页免费",
+      "cadence": "每周",
+      "categories": [
+        "软件与效率工具",
+        "AI与数字工具",
+        "开源与新工具"
+      ]
+    },
+    {
+      "name": "中国互联网联合辟谣平台",
+      "kind": "权威核验",
+      "url": "https://www.piyao.org.cn/",
+      "collect": "正在流传的生活、食品、健康、科技流言，以及官方核查结论",
+      "access": "免费",
+      "cadence": "每周，热点期每天",
+      "categories": [
+        "辟谣与信息核实",
+        "饮食与食品安全",
+        "健康与身体常识",
+        "科学与自然"
+      ]
+    },
+    {
+      "name": "市场监管总局",
+      "kind": "权威核验",
+      "url": "https://www.samr.gov.cn/",
+      "collect": "抽检不合格、召回、消费提示、标准更新",
+      "access": "免费",
+      "cadence": "每周",
+      "categories": [
+        "饮食与食品安全",
+        "消费与价格",
+        "家电与用电",
+        "个护与日用"
+      ]
+    },
+    {
+      "name": "中国消费者协会",
+      "kind": "权威核验",
+      "url": "https://www.cca.org.cn/",
+      "collect": "消费提示、比较试验、投诉热点",
+      "access": "免费",
+      "cadence": "每周",
+      "categories": [
+        "消费与价格",
+        "家电与用电",
+        "3C数码",
+        "个护与日用"
+      ]
+    },
+    {
+      "name": "国家标准全文公开",
+      "kind": "权威核验",
+      "url": "https://openstd.samr.gov.cn/",
+      "collect": "食品、电器、室内空气、能效等标准原文，用来核对结论",
+      "access": "免费",
+      "cadence": "写稿核验时",
+      "categories": [
+        "室内环境与空气",
+        "家电与用电",
+        "饮食与食品安全",
+        "3C数码"
+      ]
+    },
+    {
+      "name": "中央气象台",
+      "kind": "权威核验",
+      "url": "http://www.nmc.cn/",
+      "collect": "预警、极端天气、节气相关的生活影响",
+      "access": "免费",
+      "cadence": "天气突变时",
+      "categories": [
+        "天气节气与出行",
+        "家居装修与居住",
+        "健康与身体常识"
+      ]
+    },
+    {
+      "name": "国家卫健委与疾控公开信息",
+      "kind": "权威核验",
+      "url": "https://www.nhc.gov.cn/",
+      "collect": "健康提示和季节性疾病说明，只做常识解释，不做诊疗建议",
+      "access": "免费",
+      "cadence": "季节交替时",
+      "categories": [
+        "健康与身体常识",
+        "辟谣与信息核实"
+      ]
+    },
+    {
+      "name": "节气、节日、开学、大促、发布会日历",
+      "kind": "日历节点",
+      "url": "本地日历即可，发布会看品牌官网和 IT之家",
+      "collect": "提前 2 到 4 周准备的季节题、购物题、新品题",
+      "access": "免费",
+      "cadence": "每月初排一次",
+      "categories": [
+        "天气节气与出行",
+        "消费与价格",
+        "3C数码",
+        "饮食与食品安全",
+        "学习与效率方法"
+      ]
+    },
+    {
+      "name": "历史上的今天",
+      "kind": "日历节点",
+      "url": "https://tophub.today/",
+      "collect": "可讲成科学史、技术史、生活变迁的日期节点",
+      "access": "免费",
+      "cadence": "每周看一次未来 7 天",
+      "categories": [
+        "历史地理与冷知识",
+        "科学与自然"
+      ]
+    },
+    {
+      "name": "Reddit / YouTube 热门",
+      "kind": "海外信号",
+      "url": "https://www.reddit.com/r/popular/",
+      "collect": "海外先火、国内还没讲透的工具、生活实验和产品争议",
+      "access": "免费，部分地区访问不稳定",
+      "cadence": "每周",
+      "categories": [
+        "AI与数字工具",
+        "3C数码",
+        "摄影与影像",
+        "科学与自然"
+      ]
+    },
+    {
+      "name": "Wikipedia 阅读量",
+      "kind": "海外信号",
+      "url": "https://pageviews.wmcloud.org/",
+      "collect": "某个概念突然被大量查阅，说明公共好奇心起来了",
+      "access": "免费",
+      "cadence": "热点出现后核对",
+      "categories": [
+        "科学与自然",
+        "历史地理与冷知识",
+        "社会热点补课"
+      ]
+    }
+  ],
+  "categories": [
+    {
+      "id": "food",
+      "name": "饮食与食品安全",
+      "group": "生活",
+      "question": "吃进去的东西，热量、成分、安全和常见说法到底怎么回事",
+      "examples": "一碗拌面的热量藏在哪；隔夜菜能不能吃；配料表第一位代表什么",
+      "sources": "果壳、辟谣平台、市场监管抽检、小红书美食搜索、什么值得买",
+      "later": "食品、厨电、健康 App"
+    },
+    {
+      "id": "health",
+      "name": "健康与身体常识",
+      "group": "生活",
+      "question": "身体感受和流行养生说法，哪些有依据，哪些被讲过头了",
+      "examples": "久坐腰酸一定是腰椎问题吗；每天一万步是怎么来的",
+      "sources": "百度健康相关热搜、辟谣平台、卫健委提示、知乎问题",
+      "later": "健康设备、保险，需严格避开诊疗承诺"
+    },
+    {
+      "id": "home",
+      "name": "家居装修与居住",
+      "group": "生活",
+      "question": "住进去之后遇到的材料、布局、收纳、租房和装修选择",
+      "examples": "新房刺鼻味从哪来；租房不打孔怎么固定；小户型插座为什么总不够",
+      "sources": "好好住、小红书家居、豆瓣租房小组、贴吧装修吧",
+      "later": "家居、建材、收纳、灯具"
+    },
+    {
+      "id": "air",
+      "name": "室内环境与空气",
+      "group": "生活",
+      "question": "气味、甲醛、湿度、噪音、光照这些看不见的居住条件",
+      "examples": "通风三天就能散味吗；除湿机和空调除湿差在哪",
+      "sources": "国家标准、气象和季节节点、家居社区、中消协提示",
+      "later": "净化器、新风、除湿、检测服务"
+    },
+    {
+      "id": "appliance",
+      "name": "家电与用电",
+      "group": "生活",
+      "question": "家里电器怎么耗电、怎么选、哪些功能是真有用",
+      "examples": "空调一晚到底几度电；插线板为什么会热",
+      "sources": "什么值得买、中消协、能效标准、抖音和百度搜索",
+      "later": "家电、插座、电费相关产品"
+    },
+    {
+      "id": "daily",
+      "name": "个护与日用",
+      "group": "生活",
+      "question": "每天都在用、但很少被认真解释的日用品",
+      "examples": "洗衣液留香越久越好吗；防晒霜涂多少才够",
+      "sources": "小红书、中消协比较试验、市场监管抽检",
+      "later": "个护、日化"
+    },
+    {
+      "id": "pets",
+      "name": "宠物",
+      "group": "生活",
+      "question": "养猫养狗里被反复问到的饮食、用品和行为问题",
+      "examples": "猫粮配料表怎么看；宠物摄像头有没有必要",
+      "sources": "小红书、豆瓣宠物小组、什么值得买",
+      "later": "宠物食品和用品"
+    },
+    {
+      "id": "digital",
+      "name": "3C数码",
+      "group": "科技",
+      "question": "手机、电脑、耳机、充电、网络这些设备，参数和体验差在哪",
+      "examples": "充电到 80% 真的更护电池吗；百元耳机和千元耳机差在哪",
+      "sources": "IT之家、数字尾巴、Chiphell、什么值得买、B站数码区",
+      "later": "手机、配件、电脑、运营商，预算相对充足"
+    },
+    {
+      "id": "photo",
+      "name": "摄影与影像",
+      "group": "科技",
+      "question": "拍照、录像、修图里，设备和设置到底改变了什么",
+      "examples": "手机夜景为什么越来越亮；焦段不同到底差在哪",
+      "sources": "小红书摄影、少数派、数字尾巴、B站摄影区、DPReview 等海外器材站",
+      "later": "相机、镜头、存储、修图软件"
+    },
+    {
+      "id": "ai",
+      "name": "AI与数字工具",
+      "group": "科技",
+      "question": "新工具能做什么、做不到什么、普通人用在哪一步",
+      "examples": "AI 能不能把一堆截图整理成清单；现在的 AI 为什么还会一本正经说错",
+      "sources": "少数派、Product Hunt、GitHub、Hugging Face、IT之家、36氪",
+      "later": "AI 会员、效率软件、数码品牌"
+    },
+    {
+      "id": "software",
+      "name": "软件与效率工具",
+      "group": "科技",
+      "question": "系统、App、浏览器、笔记和办公软件里能省时间的用法",
+      "examples": "手机自带功能为什么很多人没用过；微信占内存到底占在哪",
+      "sources": "少数派、V2EX、掘金、小红书效率笔记",
+      "later": "软件订阅、效率硬件"
+    },
+    {
+      "id": "internet",
+      "name": "互联网与数字生活",
+      "group": "科技",
+      "question": "账号、隐私、推荐算法、支付和网络安全这些日常数字问题",
+      "examples": "为什么刚聊完就刷到广告；公共 Wi-Fi 到底危不危险",
+      "sources": "V2EX、IT之家、辟谣平台、知乎",
+      "later": "安全软件、云服务、运营商"
+    },
+    {
+      "id": "opensource",
+      "name": "开源与新工具",
+      "group": "科技",
+      "question": "GitHub 和海外社区里刚冒出来、但能讲给普通人听的东西",
+      "examples": "这个开源工具为什么突然很多人收藏；本地跑模型和网页版差在哪",
+      "sources": "GitHub Trending、HelloGitHub、Hacker News、掘金",
+      "later": "开发者工具、AI 产品，前期以流量和认知为主"
+    },
+    {
+      "id": "consume",
+      "name": "消费与价格",
+      "group": "消费",
+      "question": "贵和便宜差在哪，促销、参数和宣传分别在说什么",
+      "examples": "同一款东西平台价差为什么这么大；「历史最低价」怎么核对",
+      "sources": "什么值得买、中消协、大促日历、微博消费争议",
+      "later": "几乎所有可带货品类的决策内容"
+    },
+    {
+      "id": "car",
+      "name": "汽车与出行",
+      "group": "消费",
+      "question": "买车用车、新能源、通勤和出行成本里的具体问题",
+      "examples": "电车冬天续航为什么掉得快；智驾宣传里哪些词要小心",
+      "sources": "汽车之家、懂车帝、36氪、发布会日历",
+      "later": "汽车、出行服务，制作成本较高，可后置"
+    },
+    {
+      "id": "money",
+      "name": "金钱与生活成本",
+      "group": "消费",
+      "question": "电费、订阅、外卖、房租这些日常开销怎么被算清楚",
+      "examples": "视频会员一年到底花了多少；外卖满减是怎么算的",
+      "sources": "豆瓣、知乎、消费热搜、大促节点",
+      "later": "金融产品需谨慎，前期只做生活账"
+    },
+    {
+      "id": "science",
+      "name": "科学与自然",
+      "group": "认知",
+      "question": "身边现象背后的科学解释，以及新发现值不值得关心",
+      "examples": "为什么天空是蓝的这类老题要换新切口；最近这篇研究到底发现了什么",
+      "sources": "果壳、Wikipedia 阅读量、气象台、学术新闻",
+      "later": "科普向品牌合作，商业化较慢"
+    },
+    {
+      "id": "history",
+      "name": "历史地理与冷知识",
+      "group": "认知",
+      "question": "地名、器物、习俗和日常用语是怎么来的",
+      "examples": "为什么插座孔位各国不一样；某种食物名字是怎么传开的",
+      "sources": "知乎、历史上的今天、果壳、维基",
+      "later": "流量向，变现弱，适合穿插"
+    },
+    {
+      "id": "law",
+      "name": "法律规则与办事常识",
+      "group": "认知",
+      "question": "租房、消费、劳动、交通里普通人用得上的规则",
+      "examples": "押金什么情况下可以扣；七天无理由到底覆盖哪些商品",
+      "sources": "中消协、政务公开、知乎法律问题、社会热搜",
+      "later": "信任向内容，不适合硬广"
+    },
+    {
+      "id": "safety",
+      "name": "安全防骗与隐私",
+      "group": "认知",
+      "question": "常见骗局、账号安全和人身安全里的可执行判断",
+      "examples": "这种客服电话为什么像真的；验证码为什么不能给别人",
+      "sources": "辟谣平台、警方和网信公开提示、微博热搜",
+      "later": "公共服务向，适合建立可信度"
+    },
+    {
+      "id": "rumor",
+      "name": "辟谣与信息核实",
+      "group": "认知",
+      "question": "正在传的说法，原始出处是什么，证据够不够",
+      "examples": "这条健康提醒是真的吗；一张截图能不能证明结论",
+      "sources": "辟谣平台、原发机构、热搜原帖",
+      "later": "人设和可信度，不直接带货"
+    },
+    {
+      "id": "weather",
+      "name": "天气节气与出行",
+      "group": "认知",
+      "question": "节气、降温、回南天、暴雨这些节点对生活的具体影响",
+      "examples": "回南天家里为什么返潮；降温时空调和暖气怎么选",
+      "sources": "中央气象台、节气日历、抖音和百度热搜",
+      "later": "家电、出行、季节消费品"
+    },
+    {
+      "id": "learn",
+      "name": "学习与效率方法",
+      "group": "认知",
+      "question": "学习、工作和信息处理里，方法本身有没有用",
+      "examples": "为什么收藏了很多却从来没看；番茄钟适合所有人吗",
+      "sources": "少数派、B站学习区、小红书知识分类、开学日历",
+      "later": "课程、效率工具，需避免鸡汤化"
+    },
+    {
+      "id": "city",
+      "name": "城市与公共生活",
+      "group": "认知",
+      "question": "通勤、公共设施、城市规则和居住成本里的具体问题",
+      "examples": "为什么有的小区快递柜总是满的；峰谷电价怎么算",
+      "sources": "本地新闻、豆瓣、头条和百度热搜",
+      "later": "本地生活，适合有地域切口时再做"
+    },
+    {
+      "id": "game",
+      "name": "游戏与娱乐背后的原理",
+      "group": "认知",
+      "question": "游戏、影视、音乐里可以讲清楚的技术和产业问题",
+      "examples": "游戏画质选项到底在改什么；一部片子的声音是怎么做出来的",
+      "sources": "B站、豆瓣、Steam 热门、影视热搜",
+      "later": "娱乐向流量，和账号主线保持距离，只收知识切口"
+    },
+    {
+      "id": "social",
+      "name": "社会热点补课",
+      "group": "认知",
+      "question": "热搜只给了情绪，这里补上背景、概念和判断依据",
+      "examples": "热搜里的一个专业词到底是什么意思；这件事和普通人有什么关系",
+      "sources": "微博、百度、知乎、头条、今日热榜",
+      "later": "流量入口，必须能改写成知识问题才入库"
+    }
+  ],
+  "verifiedAt": "2026-12-24"
+}

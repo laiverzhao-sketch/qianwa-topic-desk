@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>千瓦不省电 · 选题台</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="bolt" aria-hidden="true"></div>
+  <header class="top">
+    <div>
+      <p class="who">千千的选题台</p>
+      <h1>千瓦不省电</h1>
+      <p class="lead">一周三次筛选。热搜只是信号，留下来的必须是一个能讲清楚的知识问题。</p>
+    </div>
+    <dl class="weekbox" id="weekbox"></dl>
+  </header>
+
+  <section class="command">
+    <label for="cmd">输入指令</label>
+    <div class="command-row">
+      <input id="cmd" type="text" autocomplete="off" placeholder="收集　或　补充 新房刺鼻味从哪来" />
+      <button id="run" type="button">执行</button>
+    </div>
+    <div class="collect-row">
+      <button type="button" class="collect-main" data-collect="收集">一键收集选题</button>
+      <button type="button" data-collect="收集 抖音">抖音</button>
+      <button type="button" data-collect="收集 B站">哔哩哔哩</button>
+      <button type="button" data-collect="收集 小红书">小红书</button>
+      <button type="button" data-collect="收集 GitHub">GitHub</button>
+      <button type="button" data-collect="收集 账号">重点账号</button>
+      <button type="button" data-collect="收集 科技">科技资讯</button>
+    </div>
+    <p class="hint">你和其他模型都可以点「一键收集选题」，或直接请求 <code>GET /api/collect</code>。发送「帮助」可看全部指令。</p>
+    <pre id="reply" class="reply">还没有执行指令。可以先发「收集」，或「补充」一条自己的题。</pre>
+  </section>
+
+  <nav class="passes" id="passes"></nav>
+
+  <main>
+    <section>
+      <div class="section-head">
+        <h2>重点账号更新</h2>
+        <p>影视飓风、何同学、亿点点不一样、差评君、先看评测、老爸评测、丁香医生、毕导、大狸子切切里。先看他们最近发了什么。</p>
+      </div>
+      <div class="platform-boards" id="creator-lanes"></div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2>科技知识资讯</h2>
+        <p>科普、知识、测评、数码、3C、科技新闻优先放这里。</p>
+      </div>
+      <div class="platform-boards" id="tech-lanes"></div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2>按平台看热点</h2>
+        <p id="screen-count"></p>
+      </div>
+      <div class="platform-tabs" id="platform-tabs"></div>
+      <div id="xhs-login" class="xhs-login"></div>
+      <div class="platform-boards" id="screen-lanes"></div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2>素材库</h2>
+        <p>先看原文，再决定是否入库。入库后按流量型、科普型、人设型分开，并标轻量、中量、重量。</p>
+      </div>
+      <div class="lib-filters" id="lib-filters"></div>
+      <div class="topic-list" id="library-list"></div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2>我补充的</h2>
+        <p>筛选之外，自己想到的题走这里，不跟热榜混在一起。</p>
+      </div>
+      <form id="self-form" class="self-form">
+        <input id="self-input" type="text" placeholder="写下你想讲的问题" />
+        <input id="self-url" type="url" placeholder="原文链接，没有可先空着" />
+        <button type="submit">补进库里</button>
+      </form>
+      <div id="self-list" class="topic-list"></div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2>来源和分类</h2>
+        <p>上次已经敲定的入口，按三次筛选分工使用。</p>
+      </div>
+      <div class="filters">
+        <input id="search" type="search" placeholder="搜索来源或分类" />
+      </div>
+      <div class="split">
+        <div>
+          <h3>26 个分类</h3>
+          <ul id="categories" class="plain"></ul>
+        </div>
+        <div>
+          <h3>46 个来源</h3>
+          <ul id="sources" class="plain"></ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>
