@@ -8,3 +8,5 @@ services:
     envVars:
       - key: TOPIC_HOST
         value: 0.0.0.0
+      - key: TOPIC_DATA_REPO
+        value: laiverzhao-sketch/qianwa-topic-data

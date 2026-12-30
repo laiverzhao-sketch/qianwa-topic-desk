@@ -67,4 +67,4 @@ function nextId(state) {
   return `T${String(n + 1).padStart(3, "0")}`;
 }
 
-module.exports = { load, save, weekInfo, nextId, DATA_FILE };
+module.exports = { load, save, weekInfo, nextId, DATA_DIR, DATA_FILE };

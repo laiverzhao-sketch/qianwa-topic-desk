@@ -1,6 +1,7 @@
 const catalog = require("./catalog.json");
 const { collectFromSources, loadCredentials, WATCH_ACCOUNTS } = require("./collect");
 const { load, save, weekInfo, nextId } = require("./store");
+const { persistLibrary } = require("./persist");
 
 const HELP = [
   "可用指令：",
@@ -433,6 +434,11 @@ async function runCommand(text, from) {
 
   addLog(state, from, raw, reply);
   save(state);
+  try {
+    await persistLibrary();
+  } catch (err) {
+    reply = `${reply}\n这次改动已写在当前页面，但长期保存失败：${err.message}`;
+  }
   return { ok: true, reply, state: publicState(state) };
 }
 
@@ -480,6 +486,11 @@ async function reviewItem(payload) {
   const reply = formatItem(item);
   addLog(state, payload.from || "网页", `筛选 ${item.id}`, reply);
   save(state);
+  try {
+    await persistLibrary();
+  } catch (err) {
+    return { ok: true, reply: `${reply}\n这次筛选已写在当前页面，但长期保存失败：${err.message}`, state: publicState(state) };
+  }
   return { ok: true, reply, state: publicState(state) };
 }
 

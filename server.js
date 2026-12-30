@@ -4,6 +4,7 @@ const path = require("path");
 const crypto = require("crypto");
 const { runCommand, getState, reviewItem } = require("./commands");
 const { loadCredentials, saveCredentials } = require("./collect");
+const { restoreAll, persistCredentials } = require("./persist");
 
 const PORT = Number(process.env.PORT || process.env.TOPIC_PORT || 3780);
 const HOST = process.env.TOPIC_HOST || "0.0.0.0";
@@ -142,6 +143,11 @@ const server = http.createServer(async (req, res) => {
         current.xiaohongshuCookie = payload.xiaohongshuCookie.trim();
       }
       saveCredentials(current);
+      try {
+        await persistCredentials();
+      } catch (err) {
+        return send(res, 500, { ok: false, error: `登录信息已写下，但长期保存失败：${err.message}` });
+      }
       return send(res, 200, { ok: true, xiaohongshuReady: Boolean(current.xiaohongshuCookie) });
     }
 
@@ -199,6 +205,12 @@ const server = http.createServer(async (req, res) => {
   }
 });
 
-server.listen(PORT, HOST, () => {
-  console.log(`千瓦不省电选题库 http://127.0.0.1:${PORT}`);
-});
+restoreAll()
+  .catch((err) => {
+    console.error(`长期数据恢复失败：${err.message}`);
+  })
+  .finally(() => {
+    server.listen(PORT, HOST, () => {
+      console.log(`千瓦不省电选题库 http://127.0.0.1:${PORT}`);
+    });
+  });
