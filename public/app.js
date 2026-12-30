@@ -278,9 +278,18 @@ function render(state) {
   renderCatalog(state, $("search").value);
 }
 
+function jumpToLibrary() {
+  const target = $("library");
+  if (!target) return;
+  target.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
 $("run").addEventListener("click", () => run(cmdEl.value));
 document.querySelectorAll("[data-collect]").forEach((btn) => {
   btn.addEventListener("click", () => run(btn.dataset.collect));
+});
+document.querySelectorAll("[data-jump='library']").forEach((btn) => {
+  btn.addEventListener("click", jumpToLibrary);
 });
 cmdEl.addEventListener("keydown", (event) => {
   if (event.key === "Enter") run(cmdEl.value);

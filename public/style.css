@@ -132,6 +132,23 @@ button {
   min-width: 160px;
 }
 
+.jump-library {
+  background: var(--blue);
+}
+
+#library {
+  scroll-margin-top: 16px;
+}
+
+.jump-fab {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 20;
+  background: var(--blue);
+  box-shadow: 0 8px 0 rgba(27, 49, 68, 0.16);
+}
+
 button:focus-visible, input:focus-visible {
   outline: 3px solid var(--blue);
   outline-offset: 2px;
@@ -339,5 +356,10 @@ h2 { font-size: 28px; }
 @media (max-width: 860px) {
   .top, .passes, .split, .platform-boards {
     grid-template-columns: 1fr;
+  }
+
+  .jump-fab {
+    right: 12px;
+    bottom: 12px;
   }
 }
