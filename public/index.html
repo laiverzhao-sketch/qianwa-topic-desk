@@ -32,6 +32,7 @@
       <button type="button" data-collect="收集 账号">重点账号</button>
       <button type="button" data-collect="收集 科技">科技资讯</button>
       <button type="button" class="jump-library" data-jump="library">跳到素材库</button>
+      <button type="button" class="jump-backup" data-jump="backup">跳到备用素材库</button>
     </div>
     <p class="hint">这个选题台只给自己用。其他模型请求时要带上口令，例如请求头 <code>X-Topic-Token</code>。发送「帮助」可看全部指令。</p>
     <pre id="reply" class="reply">还没有执行指令。可以先发「收集」，或「补充」一条自己的题。</pre>
@@ -69,10 +70,23 @@
     <section id="library">
       <div class="section-head">
         <h2>素材库</h2>
-        <p>先看原文，再决定是否入库。入库后按流量型、科普型、人设型分开，并标轻量、中量、重量。</p>
+        <p>先看原文，再决定是否入库。入库后按流量型、科普型、人设型分开，并标轻量、中量、重量。再筛一轮：继续推进，或放入备用素材库。</p>
       </div>
+      <div class="export-row">
+        <input id="export-title" type="text" placeholder="导出标题，例如：本周素材库待二筛" />
+        <button type="button" id="export-library">一键导出标题</button>
+      </div>
+      <pre id="export-text" class="export-text" hidden></pre>
       <div class="lib-filters" id="lib-filters"></div>
       <div class="topic-list" id="library-list"></div>
+    </section>
+
+    <section id="backup">
+      <div class="section-head">
+        <h2>备用素材库</h2>
+        <p>这一轮先不推进的题放这里。想继续做时，点「继续推进」送回素材库。</p>
+      </div>
+      <div class="topic-list" id="backup-list"></div>
     </section>
 
     <section>
@@ -109,7 +123,10 @@
     </section>
   </main>
 
-  <button type="button" class="jump-fab" data-jump="library">跳到素材库</button>
+  <div class="jump-fabs">
+    <button type="button" class="jump-fab" data-jump="library">跳到素材库</button>
+    <button type="button" class="jump-fab backup" data-jump="backup">跳到备用库</button>
+  </div>
   <script src="./app.js"></script>
 </body>
 </html>

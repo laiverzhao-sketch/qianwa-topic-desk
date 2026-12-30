@@ -12,6 +12,8 @@ const STAGE_LABEL = {
   selected: "本周做",
   standby: "常备",
   library: "已入素材库",
+  advance: "继续推进",
+  backup: "备用素材库",
   rejected: "不入库",
   self: "我补充的",
 };
@@ -112,11 +114,27 @@ function actionButtons(item) {
     (weight) =>
       `<button type="button" class="chip ${item.libraryWeight === weight ? "on" : ""}" data-review="weight" data-id="${item.id}" data-kind="${item.libraryKind || "科普型"}" data-weight="${weight}">${weight}</button>`
   ).join("");
+  const secondRound =
+    item.stage === "library" || item.stage === "advance" || item.stage === "backup" || item.libraryKind
+      ? `
+    <button type="button" class="chip advance ${item.stage === "advance" ? "on" : ""}" data-review="advance" data-id="${item.id}">继续推进</button>
+    <button type="button" class="chip backup ${item.stage === "backup" ? "on" : ""}" data-review="backup" data-id="${item.id}">放入备用</button>
+  `
+      : "";
   return `
     <button type="button" class="chip reject ${item.stage === "rejected" ? "on" : ""}" data-review="reject" data-id="${item.id}">不入库</button>
     ${kindButtons}
     ${weightButtons}
+    ${secondRound}
   `;
+}
+
+function isLibraryItem(item) {
+  return item.stage === "library" || item.stage === "advance" || (item.libraryKind && item.stage !== "backup" && item.stage !== "rejected");
+}
+
+function libraryTitle(item) {
+  return item.question || item.title || "";
 }
 
 function row(item) {
@@ -186,7 +204,7 @@ function renderBoard(title, items, emptyText) {
 
 function renderItems(state) {
   const weekId = state.week.weekId;
-  const weekItems = state.items.filter((item) => item.weekId === weekId && item.origin !== "self" && item.stage !== "library");
+  const weekItems = state.items.filter((item) => item.weekId === weekId && item.origin !== "self" && !isLibraryItem(item) && item.stage !== "backup");
   const creatorItems = weekItems.filter((item) => inferPlatform(item) === "重点账号");
   const techItems = weekItems.filter((item) => inferPlatform(item) === "科技资讯");
   const hotItems = weekItems.filter((item) => !["重点账号", "科技资讯"].includes(inferPlatform(item)));
@@ -241,7 +259,7 @@ function renderItems(state) {
 
   renderXhsLogin(state);
 
-  const libraryItems = state.items.filter((item) => item.stage === "library" || item.libraryKind);
+  const libraryItems = state.items.filter(isLibraryItem);
   const filtered = libraryItems.filter((item) => {
     const kindOk = libraryKindFilter === "全部" || item.libraryKind === libraryKindFilter;
     const weightOk = libraryWeightFilter === "全部" || item.libraryWeight === libraryWeightFilter;
@@ -251,6 +269,11 @@ function renderItems(state) {
   $("library-list").innerHTML = filtered.length
     ? filtered.map(card).join("")
     : `<p class="empty">素材库还是空的。看完原文后，点流量型、科普型或人设型即可入库。</p>`;
+
+  const backupItems = state.items.filter((item) => item.stage === "backup");
+  $("backup-list").innerHTML = backupItems.length
+    ? backupItems.map(card).join("")
+    : `<p class="empty">备用素材库还是空的。素材库里点「放入备用」，这轮先不推进的题会到这里。</p>`;
 
   const selfItems = state.items.filter((item) => item.origin === "self" && item.stage === "self");
   $("self-list").innerHTML = selfItems.length
@@ -278,19 +301,49 @@ function render(state) {
   renderCatalog(state, $("search").value);
 }
 
-function jumpToLibrary() {
-  const target = $("library");
+function jumpToSection(id) {
+  const target = $(id);
   if (!target) return;
   target.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function currentLibraryExportItems() {
+  if (!currentState) return [];
+  return currentState.items.filter(isLibraryItem).filter((item) => {
+    const kindOk = libraryKindFilter === "全部" || item.libraryKind === libraryKindFilter;
+    const weightOk = libraryWeightFilter === "全部" || item.libraryWeight === libraryWeightFilter;
+    return kindOk && weightOk;
+  });
+}
+
+async function exportLibraryTitles() {
+  const title = $("export-title").value.trim() || `${(currentState && currentState.week.weekId) || ""} 素材库`.trim();
+  const items = currentLibraryExportItems();
+  const text = [title, "", ...(items.length ? items.map((item, index) => `${index + 1}. ${libraryTitle(item)}`) : ["（素材库还是空的）"])].join("\n");
+  $("export-text").hidden = false;
+  $("export-text").textContent = text;
+  try {
+    await navigator.clipboard.writeText(text);
+    replyEl.textContent = `已导出 ${items.length} 条标题，并复制到剪贴板。`;
+  } catch {
+    replyEl.textContent = `已导出 ${items.length} 条标题。浏览器没允许自动复制，可直接从下面文本框复制。`;
+  }
+  const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(blob);
+  link.download = `${title.replace(/[\\/:*?"<>|]/g, "_")}.txt`;
+  link.click();
+  URL.revokeObjectURL(link.href);
 }
 
 $("run").addEventListener("click", () => run(cmdEl.value));
 document.querySelectorAll("[data-collect]").forEach((btn) => {
   btn.addEventListener("click", () => run(btn.dataset.collect));
 });
-document.querySelectorAll("[data-jump='library']").forEach((btn) => {
-  btn.addEventListener("click", jumpToLibrary);
+document.querySelectorAll("[data-jump]").forEach((btn) => {
+  btn.addEventListener("click", () => jumpToSection(btn.dataset.jump));
 });
+$("export-library").addEventListener("click", exportLibraryTitles);
 cmdEl.addEventListener("keydown", (event) => {
   if (event.key === "Enter") run(cmdEl.value);
 });

@@ -25,7 +25,10 @@ const HELP = [
   "补原文               给已有题目补上可跳转的原文链接",
   "入库 T012 流量型 轻量级",
   "不入库 T012",
-  "查看 素材库",
+  "推进 T012            素材库二筛后继续推进",
+  "备用 T012            素材库二筛后放进备用素材库",
+  "查看 素材库 / 备用",
+  "导出 素材库           导出当前素材库标题",
 ].join("\n");
 
 const LIBRARY_KINDS = ["流量型", "科普型", "人设型"];
@@ -116,6 +119,32 @@ function applyLibrary(item, kind, weight) {
   item.notes = `已入素材库：${item.libraryKind} · ${item.libraryWeight}`;
 }
 
+function applyAdvance(item) {
+  if (!item.libraryKind) applyLibrary(item, "科普型", item.libraryWeight || "中量级");
+  item.stage = "advance";
+  item.notes = `继续推进：${item.libraryKind} · ${item.libraryWeight || "中量级"}`;
+}
+
+function applyBackup(item) {
+  if (!item.libraryKind) applyLibrary(item, "科普型", item.libraryWeight || "中量级");
+  item.stage = "backup";
+  item.notes = `已入备用素材库：${item.libraryKind} · ${item.libraryWeight || "中量级"}`;
+}
+
+function libraryItemsOf(state) {
+  return state.items.filter((item) => item.stage === "library" || item.stage === "advance" || (item.libraryKind && item.stage !== "backup" && item.stage !== "rejected"));
+}
+
+function backupItemsOf(state) {
+  return state.items.filter((item) => item.stage === "backup");
+}
+
+function exportLibraryText(state, title) {
+  const heading = String(title || "").trim() || `${weekInfo().weekId} 素材库`;
+  const lines = libraryItemsOf(state).map((item, index) => `${index + 1}. ${item.question || item.title}`);
+  return [heading, "", ...(lines.length ? lines : ["（素材库还是空的）"])].join("\n");
+}
+
 function fallbackOriginalUrl(item) {
   const q = encodeURIComponent(item.title || item.question || "");
   if (!q) return "";
@@ -170,7 +199,8 @@ async function runCommand(text, from) {
     const replacing = new Set(collected.results.map((result) => result.name));
     const fullRefresh = which === "全部";
     state.items = state.items.filter((item) => {
-      if (!(item.weekId === week.weekId && item.origin === "collect" && item.stage !== "library")) return true;
+      const keep = item.libraryKind || ["library", "backup", "advance"].includes(item.stage);
+      if (!(item.weekId === week.weekId && item.origin === "collect" && !keep)) return true;
       if (fullRefresh) return false;
       return !replacing.has(item.platform);
     });
@@ -277,8 +307,11 @@ async function runCommand(text, from) {
     } else if (what.includes("常备")) {
       const list = state.items.filter((i) => i.stage === "standby");
       reply = list.length ? list.map(formatItem).join("\n") : "常备库还是空的。";
+    } else if (what.includes("备用")) {
+      const list = backupItemsOf(state);
+      reply = list.length ? list.map(formatItem).join("\n") : "备用素材库还是空的。素材库里点「放入备用」。";
     } else if (what.includes("素材库")) {
-      const list = state.items.filter((i) => i.stage === "library" || i.libraryKind);
+      const list = libraryItemsOf(state);
       reply = list.length ? list.map(formatItem).join("\n") : "素材库还是空的。先看原文，再点流量型、科普型或人设型。";
     } else if (what.includes("本周做") || what.includes("入选")) {
       const list = items.filter((i) => i.stage === "selected");
@@ -370,6 +403,25 @@ async function runCommand(text, from) {
       found.forEach((item) => applyLibrary(item, parts[1], parts[2]));
       reply = found.map((item) => `已入素材库 ${formatItem(item)}`).join("\n");
     }
+  } else if (/^推进/.test(raw)) {
+    const token = raw.replace(/^推进/, "").trim();
+    const found = findItems(state, token);
+    if (!found.length) reply = `没有找到「${token}」。`;
+    else {
+      found.forEach((item) => applyAdvance(item));
+      reply = found.map((item) => `已继续推进 ${formatItem(item)}`).join("\n");
+    }
+  } else if (/^备用/.test(raw)) {
+    const token = raw.replace(/^备用/, "").trim();
+    const found = findItems(state, token);
+    if (!found.length) reply = `没有找到「${token}」。`;
+    else {
+      found.forEach((item) => applyBackup(item));
+      reply = found.map((item) => `已放入备用素材库 ${formatItem(item)}`).join("\n");
+    }
+  } else if (/^导出/.test(raw)) {
+    const title = raw.replace(/^导出/, "").replace(/^素材库/, "").trim();
+    reply = exportLibraryText(state, title);
   } else if (/^不入库/.test(raw)) {
     const token = raw.replace(/^不入库/, "").trim();
     const found = findItems(state, token);
@@ -480,6 +532,10 @@ async function reviewItem(payload) {
     applyLibrary(item, payload.kind, payload.weight);
   } else if (payload.action === "weight") {
     applyLibrary(item, item.libraryKind || payload.kind, payload.weight);
+  } else if (payload.action === "advance") {
+    applyAdvance(item);
+  } else if (payload.action === "backup") {
+    applyBackup(item);
   } else {
     return { ok: false, reply: "未知筛选动作。", state: publicState(state) };
   }
@@ -494,4 +550,4 @@ async function reviewItem(payload) {
   return { ok: true, reply, state: publicState(state) };
 }
 
-module.exports = { runCommand, getState, reviewItem, HELP, refreshOriginals };
+module.exports = { runCommand, getState, reviewItem, HELP, refreshOriginals, exportLibraryText };
